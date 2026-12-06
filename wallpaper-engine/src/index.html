@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BGedit — Live Wallpaper Control</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <h1>BGedit</h1>
+          <span class="version-tag">v0.1.0</span>
+        </div>
+        <span id="status-badge" class="badge badge-idle">Idle</span>
+      </header>
+
+      <main class="grid-layout">
+        <!-- Left Column: Preview & Controls -->
+        <section class="card control-card">
+          <div class="preview-box">
+            <video
+              id="preview-video"
+              muted
+              loop
+              playsinline
+              disablePictureInPicture
+            ></video>
+            <div id="preview-placeholder" class="preview-placeholder">
+              No video loaded yet
+            </div>
+          </div>
+
+          <div class="file-row">
+            <button id="pick-btn" class="btn-secondary" type="button">
+              Choose Video File
+            </button>
+            <span id="file-name" class="file-name">No video selected</span>
+          </div>
+
+          <div class="controls-grid">
+            <label class="control-item">
+              <span>Sound Level: <strong id="volume-label">0%</strong></span>
+              <input
+                id="volume-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+              />
+            </label>
+
+            <label class="control-item">
+              <span>Screen Fit</span>
+              <select id="fit-select">
+                <option value="cover" selected>Fill Screen (Cover)</option>
+                <option value="contain">Fit Inside (Contain)</option>
+                <option value="fill">Stretch (Fill)</option>
+              </select>
+            </label>
+
+            <label class="control-item">
+              <span>Quality Mode</span>
+              <select id="quality-select">
+                <option value="2160" selected>4K Ultra HD (Native GPU)</option>
+                <option value="1080">1080p Full HD</option>
+                <option value="720">720p Eco Mode</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toggles-row">
+            <label class="toggle-item">
+              <input id="pause-fullscreen" type="checkbox" checked />
+              <span>Auto-pause when apps are maximized/fullscreen</span>
+            </label>
+            <label class="toggle-item">
+              <input id="pause-battery" type="checkbox" checked />
+              <span>Auto-pause on laptop battery</span>
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button id="apply-btn" class="btn-primary" type="button" disabled>
+              Set as Wallpaper
+            </button>
+            <button id="freeze-btn" class="btn-secondary" type="button" disabled>
+              Pause (0% CPU)
+            </button>
+            <button id="remove-btn" class="btn-secondary" type="button" disabled>
+              Remove Wallpaper
+            </button>
+            <button id="quit-btn" class="btn-danger" type="button">
+              Quit BGedit
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Column: Guide & Shortcuts -->
+        <section class="card guide-card">
+          <h2>Quick Guide</h2>
+          <ul class="guide-list">
+            <li>
+              <strong>Step 1:</strong> Pick an <code>.mp4</code>, <code>.webm</code>, <code>.mkv</code>, or <code>.mov</code> video (or right-click any video in File Explorer → <em>Open with BGedit</em>).
+            </li>
+            <li>
+              <strong>Step 2:</strong> Set your <strong>Sound Level</strong>, <strong>Screen Fit</strong>, and <strong>Quality Mode</strong>.
+            </li>
+            <li>
+              <strong>Step 3:</strong> Click <strong>Set as Wallpaper</strong> to send it behind your desktop icons.
+            </li>
+            <li>
+              <strong>Smart Yield:</strong> Setting a picture wallpaper from File Explorer automatically clears BGedit and drops CPU to 0%.
+            </li>
+          </ul>
+
+          <div class="shortcut-box">
+            <div><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd> — Open / Hide Control Panel</div>
+            <div><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> — Instant Pause / Resume (0% CPU)</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

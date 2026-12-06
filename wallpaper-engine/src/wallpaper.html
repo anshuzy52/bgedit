@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>BGedit Wallpaper Layer</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background: #000;
+      }
+      video {
+        width: 100vw;
+        height: 100vh;
+        display: block;
+        object-fit: cover;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        will-change: transform;
+        image-rendering: high-quality;
+      }
+    </style>
+  </head>
+  <body>
+    <video id="bg-video" autoplay loop muted playsinline preload="auto" disablePictureInPicture></video>
+
+    <script>
+      const { listen } = window.__TAURI__.event;
+      const video = document.getElementById("bg-video");
+
+      listen("wallpaper:update", ({ payload }) => {
+        video.style.objectFit = payload.fit || "cover";
+        video.src = payload.src;
+        video.volume = (payload.volume ?? 0) / 100;
+        video.muted = (payload.volume ?? 0) === 0;
+        video.play().catch(() => {});
+      });
+
+      listen("wallpaper:volume", ({ payload }) => {
+        video.volume = (payload ?? 0) / 100;
+        video.muted = (payload ?? 0) === 0;
+      });
+
+      listen("wallpaper:freeze", ({ payload }) => {
+        if (payload.frozen) {
+          video.pause();
+        } else if (video.src) {
+          video.play().catch(() => {});
+        }
+      });
+
+      listen("wallpaper:clear", () => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      });
+    </script>
+  </body>
+</html>
